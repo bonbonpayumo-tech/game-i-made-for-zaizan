@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Letter For You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; min-height: 100%; }
+    body { background: linear-gradient(#140a36, #3a1a6a 60%, #6a2a7a); color: #4a1a2a; font-family: 'Caveat', cursive; display: grid; place-items: center; padding: 24px 12px; overflow-x: hidden; }
+    .paper { position: relative; z-index: 2; background: #fff3e0; width: min(680px, 100%); border: 5px solid #ff5c8a; border-radius: 14px; padding: clamp(20px, 5vw, 48px); box-shadow: 0 0 50px rgba(255, 92, 138, .6); }
+    h1 { font-family: 'Press Start 2P', monospace; font-size: clamp(14px, 3vw, 22px); color: #b8265a; margin: 0 0 18px; line-height: 1.6; }
+    p { font-size: clamp(22px, 3.4vw, 30px); line-height: 1.5; margin: 0 0 14px; }
+    .prize-wrap { text-align: center; margin: 22px 0; }
+    .prize-btn {
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(11px, 2vw, 13px);
+      background: #ff5c8a;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 0 #b8265a;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .prize-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #b8265a; }
+    .prize-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b8265a; }
+    .sign { text-align: right; font-weight: 700; color: #b8265a; margin-top: 18px; }
+    .heart, .flake { position: fixed; top: -30px; z-index: 1; pointer-events: none; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .heart, .flake { animation: none; display: none; } }
+    .paper > * { opacity: 0; transform: translateY(14px); animation: up 1s forwards; }
+    @keyframes up { to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <main class="paper">
+    <h1>To my dearest &hearts;,</h1>
+    <p>Wow, you’re so good, Mommyyy! You beat the game I made for you—so as a prize, please click this link I’ve prepared for you.</p>
+    <p>By the way, congratulations, mahal ko. &hearts;</p>
+    <div class="prize-wrap">
+      <a class="prize-btn" href="https://bonbonpayumo-tech.github.io/GIFT-FOR-SWEET-ZAZAAA/" target="_blank" rel="noopener noreferrer">
+        Open Your Prize
+      </a>
+    </div>
+    <p class="sign">&mdash; Your someone special</p>
+  </main>
+  <script>
+    document.querySelectorAll('.paper > *').forEach((e, i) => { e.style.animationDelay = (0.4 + i * 1.1) + 's'; });
+    const sym = ['\u2665', '\u2764', '\u2744'], cols = ['#ff5c8a', '#ff9ac2', '#fff', '#ffd34d'];
+    for (let i = 0; i < 28; i++) {
+      const e = document.createElement('div'); e.className = 'heart'; e.textContent = sym[i % 3];
+      e.style.left = Math.random() * 100 + 'vw'; e.style.color = cols[i % 4]; e.style.fontSize = 14 + Math.random() * 22 + 'px';
+      e.style.animationDuration = 6 + Math.random() * 8 + 's'; e.style.animationDelay = -Math.random() * 12 + 's';
+      document.body.appendChild(e);
+    }
+  </script>
+</body>
+</html>

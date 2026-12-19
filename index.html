@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Letter Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="game"></canvas>
+
+    <div id="hud" class="hidden">
+      <canvas id="portrait" width="56" height="56"></canvas>
+      <div id="hearts"></div>
+      <div id="giftCount">GIFTS 0/5</div>
+      <div id="stars"></div>
+      <div id="timer">02:45</div>
+      <button id="pauseBtn" aria-label="Pause">II</button>
+    </div>
+
+    <section id="menu" class="screen">
+      <h1 class="title"><span>Christmas</span><b>Letter</b><i>Adventure</i><small>A Special Letter for You &hearts;</small></h1>
+      <button id="btnPlay" class="btn primary">&#9654; PLAY</button>
+      <button id="btnHow" class="btn">HOW TO PLAY</button>
+      <button id="btnSettings" class="btn">SETTINGS</button>
+      <button id="btnExit" class="btn">EXIT</button>
+      <p id="exitNote" class="note hidden">You can close this tab now.</p>
+    </section>
+
+    <section id="howto" class="screen hidden">
+      <h2>How to Play</h2>
+      <ul class="list">
+        <li>1. Run and Jump: A / D and SPACE</li>
+        <li>2. Press SPACE twice to double jump</li>
+        <li>3. Collect all 12 gifts across 3 chapters</li>
+        <li>4. Dodge pits, frost sprites and snowmen. Stomp them!</li>
+        <li>5. Touch heart flags to save your spot</li>
+        <li>6. Reach the cozy house at the end: he is waiting with your letter!</li>
+      </ul>
+      <p class="note">Good luck! &hearts;</p>
+      <button class="btn back">BACK</button>
+    </section>
+
+    <section id="settings" class="screen hidden">
+      <h2>Settings</h2>
+      <label class="row">Volume <input id="vol" type="range" min="0" max="100" value="50"></label>
+      <label class="row">Mute <input id="mute" type="checkbox"></label>
+      <button class="btn back">BACK</button>
+    </section>
+
+    <section id="pause" class="screen hidden">
+      <h2>Paused</h2>
+      <button id="btnResume" class="btn primary">RESUME</button>
+      <button id="btnQuit" class="btn">MAIN MENU</button>
+    </section>
+
+    <section id="gameover" class="screen hidden">
+      <h2 class="bad wavy">GAME OVER</h2>
+      <p>You didn't make it... Try again?</p>
+      <p id="overStats" class="note"></p>
+      <button id="btnRetry" class="btn primary">TRY AGAIN</button>
+      <button class="btn toMenu">MAIN MENU</button>
+    </section>
+
+    <section id="victory" class="screen clear hidden">
+      <h2 class="good wavy">YOU REACHED THE END!</h2>
+      <p class="bubble">You finally did it! &hearts;</p>
+      <button id="btnLetter" class="btn primary">&#9993; View Letter</button>
+      <button class="btn toMenu">BACK TO MENU</button>
+    </section>
+
+    <section id="scene" class="screen hidden">
+      <p class="bubble big">Here's your letter... I hope you like it. &hearts;</p>
+      <div class="row2"><button id="btnOpen" class="btn primary">&#9993; Open Letter</button><button class="btn toMenu">MAIN MENU</button></div>
+    </section>
+
+    <section id="letter" class="screen hidden">
+      <article class="paper">
+        <p id="letterTo" class="to"></p>
+        <div id="letterBody"></div>
+        <p id="letterFrom" class="from"></p>
+        <a id="letterLink" class="btn primary" target="_blank" rel="noopener"></a>
+        <button id="btnCloseLetter" class="btn small">Close</button>
+      </article>
+    </section>
+
+    <div id="touch">
+      <div><button data-key="left">&#9664;</button><button data-key="right">&#9654;</button></div>
+      <div><button data-key="jump">JUMP</button></div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
